@@ -1,7 +1,8 @@
-const CACHE_NAME = "mini-emr-pwa-v1";
+const CACHE_NAME = "mini-emr-pwa-v7";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
+  "./config.js",
   "./manifest.json",
   "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
 ];
