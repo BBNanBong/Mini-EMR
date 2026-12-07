@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>모바일 미니 EMR v3</title>
+  <title>모바일 미니 EMR v4</title>
   <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0f4c5c">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -77,17 +77,17 @@
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
       width: 100%; max-width: 600px; background: #ffffff; border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr); z-index: 40;
+      display: grid; grid-template-columns: repeat(5, 1fr); z-index: 40;
       box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     .nav-btn {
-      background: transparent; border: none; padding: 9px 4px 8px;
+      background: transparent; border: none; padding: 9px 2px 8px;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer;
+      color: var(--text-muted); font-size: 10.5px; font-weight: 600; cursor: pointer;
     }
-    .nav-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .nav-btn.active { color: var(--primary); }
 
     .card-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px; box-shadow: var(--shadow-sm); margin-bottom: 12px; }
@@ -102,8 +102,10 @@
     .badge-active { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
     .badge-resigned { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .badge-neutral { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .badge-consult-done { background: var(--success-bg); color: var(--success-text); border: 1px solid var(--success-border); }
+    .badge-consult-none { background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 16px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; border: none; cursor: pointer; min-height: 44px; text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 14px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; border: none; cursor: pointer; min-height: 44px; text-decoration: none; }
     .btn:active { opacity: 0.85; }
     .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-success { background: #059669; color: #ffffff; }
@@ -113,10 +115,10 @@
     .btn-full { width: 100%; }
 
     .form-row { display: flex; gap: 8px; margin-bottom: 10px; }
-    .form-group { flex: 1; display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .form-group { flex: 1; display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; min-width: 0; }
     .form-row .form-group { margin-bottom: 0; }
     .form-label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-    .form-control { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 14px; font-family: inherit; color: var(--text-main); background: #ffffff; }
+    .form-control { width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 13.5px; font-family: inherit; color: var(--text-main); background: #ffffff; }
     .form-control:focus { outline: none; border-color: var(--primary); }
     textarea.form-control { min-height: 88px; resize: vertical; }
 
@@ -148,8 +150,40 @@
     .card-findings-preview.a-verified { background: var(--success-bg); color: #065f46; border-left-color: #059669; }
     .card-footer-meta { margin-top: 8px; font-size: 11.5px; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; }
 
+    /* 명단추출 탭 전용 스타일 */
+    .sort-row { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
+    .sort-row:last-child { margin-bottom: 0; }
+    .sort-rank-badge { font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 5px 8px; border-radius: var(--radius-sm); white-space: nowrap; }
+    .btn-sort-dir { padding: 8px 10px; font-size: 12px; font-weight: 700; border: 1px solid var(--border); border-radius: var(--radius-md); background: #ffffff; color: var(--text-main); cursor: pointer; white-space: nowrap; min-width: 82px; }
+    .btn-sort-dir.desc { background: var(--bg-subtle); color: var(--primary); border-color: var(--primary); }
+
+    .roster-toolbar {
+      position: sticky; top: 58px; z-index: 20;
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 10px 12px; margin-bottom: 10px; box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .roster-select-all-label { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; cursor: pointer; user-select: none; }
+    .roster-checkbox { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    .roster-export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .roster-item {
+      background: #ffffff; border: 1.5px solid var(--border); border-radius: var(--radius-md);
+      padding: 11px 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;
+      box-shadow: var(--shadow-sm); cursor: pointer;
+    }
+    .roster-item.selected { border-color: var(--primary); background: #f4fafb; }
+    .roster-item.resigned { opacity: 0.72; }
+    .roster-item-body { flex: 1; min-width: 0; }
+    .roster-item-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .roster-item-name { font-size: 15.5px; font-weight: 700; color: var(--text-main); }
+    .roster-item-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+    .roster-item-meta { font-size: 11.5px; color: #475569; margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
     .detail-sticky-bar { position: sticky; top: 0; z-index: 35; background: #ffffff; border-bottom: 1px solid var(--border); padding: 12px 14px; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow-sm); }
     .btn-back { background: #f1f5f9; color: var(--text-main); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 8px 12px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 40px; }
+    .detail-hr-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .detail-hr-chip { background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 5px 9px; font-size: 12px; color: #334155; }
+    .detail-hr-chip strong { color: var(--primary); }
 
     .trend-card { background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; margin-bottom: 10px; box-shadow: var(--shadow-sm); }
     .trend-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--border); }
@@ -205,7 +239,7 @@
   <div class="app-shell">
     <header id="mainHeader" class="app-header">
       <div class="header-title-wrap">
-        <div class="header-title">모바일 미니 EMR v3</div>
+        <div class="header-title">모바일 미니 EMR v4</div>
         <div class="header-sub" id="headerVersionInfo">v01 · 오프라인 준비완료</div>
       </div>
       <div id="hrSessionBadge" class="hr-session-pill hidden">인사연동 ON</div>
@@ -235,7 +269,106 @@
       <div id="patientList" class="patient-list"></div>
     </main>
 
-    <!-- [탭 2] 업데이트 / 인사연동 -->
+    <!-- [탭 2] 명단추출 (필터·다중정렬·체크박스 CSV) -->
+    <main id="viewRoster" class="main-content hidden">
+      <div class="card-box">
+        <div class="section-title" style="margin-top:0;">1. 대상자 필터 (연도별 검진자 기준)</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="rosterYearSelect">기준 연도</label>
+            <select id="rosterYearSelect" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rosterDeptSelect">부서</label>
+            <select id="rosterDeptSelect" class="form-control"></select>
+          </div>
+        </div>
+        <div class="form-row" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="rosterConsultSelect">상담 여부</label>
+            <select id="rosterConsultSelect" class="form-control">
+              <option value="ALL">전체 (완료+미상담)</option>
+              <option value="NONE">미상담만</option>
+              <option value="DONE">상담완료만</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rosterStatusSelect">재직 상태</label>
+            <select id="rosterStatusSelect" class="form-control">
+              <option value="ACTIVE">재직자만</option>
+              <option value="ALL">전체 (재직+퇴직)</option>
+              <option value="RESIGNED">퇴직자만</option>
+            </select>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-muted);margin-top:8px;">
+          ※ 특정 연도 선택 시 해당 연도 검진 기록이 없는 인원(휴직·상담불가 등)은 자동 제외됩니다.
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="section-title" style="margin-top:0;">2. 다중 정렬 (1순위 → 2순위 → 3순위)</div>
+        <div class="sort-row">
+          <span class="sort-rank-badge">1순위</span>
+          <select id="sortField1" class="form-control">
+            <option value="dept" selected>부서</option>
+            <option value="consultStatus">상담여부 (미상담/완료)</option>
+            <option value="name">성명 (이름)</option>
+            <option value="lastConsultDate">최근 상담일</option>
+            <option value="latestExamDate">최신 검진일</option>
+            <option value="riskCode">건강구분 위험도 (D→C→A)</option>
+            <option value="none">사용 안 함</option>
+          </select>
+          <button type="button" id="sortDir1" class="btn-sort-dir" data-dir="asc">▲ 오름차순</button>
+        </div>
+        <div class="sort-row">
+          <span class="sort-rank-badge">2순위</span>
+          <select id="sortField2" class="form-control">
+            <option value="dept">부서</option>
+            <option value="consultStatus" selected>상담여부 (미상담/완료)</option>
+            <option value="name">성명 (이름)</option>
+            <option value="lastConsultDate">최근 상담일</option>
+            <option value="latestExamDate">최신 검진일</option>
+            <option value="riskCode">건강구분 위험도 (D→C→A)</option>
+            <option value="none">사용 안 함</option>
+          </select>
+          <button type="button" id="sortDir2" class="btn-sort-dir" data-dir="asc">▲ 오름차순</button>
+        </div>
+        <div class="sort-row">
+          <span class="sort-rank-badge">3순위</span>
+          <select id="sortField3" class="form-control">
+            <option value="dept">부서</option>
+            <option value="consultStatus">상담여부 (미상담/완료)</option>
+            <option value="name" selected>성명 (이름)</option>
+            <option value="lastConsultDate">최근 상담일</option>
+            <option value="latestExamDate">최신 검진일</option>
+            <option value="riskCode">건강구분 위험도 (D→C→A)</option>
+            <option value="none">사용 안 함</option>
+          </select>
+          <button type="button" id="sortDir3" class="btn-sort-dir" data-dir="asc">▲ 오름차순</button>
+        </div>
+      </div>
+
+      <div class="roster-toolbar">
+        <label class="roster-select-all-label">
+          <input type="checkbox" id="rosterSelectAll" class="roster-checkbox">
+          <span>현재 목록 전체선택</span>
+        </label>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="rosterSelectedCount" style="font-size:12.5px;font-weight:700;color:var(--primary);">선택 0 / 표시 0명</span>
+          <button type="button" id="btnRosterClearSel" class="btn btn-outline btn-sm">선택 해제</button>
+        </div>
+      </div>
+
+      <div class="roster-export-grid">
+        <button type="button" id="btnExportDeptCsv" class="btn btn-primary" style="font-size:13px;padding:10px 8px;">부서 전달용 명단 CSV</button>
+        <button type="button" id="btnExportConsultCsv" class="btn btn-success" style="font-size:13px;padding:10px 8px;">선택 인원 상담내역 CSV</button>
+      </div>
+
+      <div id="rosterList"></div>
+    </main>
+
+    <!-- [탭 3] 업데이트 / 인사연동 -->
     <main id="viewSync" class="main-content hidden">
       <div id="sheetJsWarn" class="info-box info-box-warn hidden">
         <strong>오프라인 알림:</strong> 현재 SheetJS 엑셀 라이브러리가 로드되지 않았습니다. 최초 1회 온라인 환경에서 접속해 캐싱을 완료해 주세요.
@@ -245,8 +378,8 @@
         <div class="section-title" style="margin-top:0;">1. 검진결과 (.xls/.xlsx) 통합 업데이트</div>
         <div class="info-box" style="font-size:12.5px;">
           • <strong>배치전·특수(2줄 페어링)</strong> &amp; <strong>일반검진(항목·결과 분리열)</strong> 자동 인식<br>
-          • <strong>신규 수검자 + 정상(A):</strong> DB 용량 절감을 위해 자동 제외<br>
-          • <strong>기존 유소견자 + 추후 A:</strong> 해당 검사항목이 결과지에 있을 때만 정상확인, 없으면 <strong>[종합 A (항목 미확인)]</strong>으로 구분 표시
+          • <strong>동명이인 알파벳(A/B/C) 연동:</strong> DB에 <code>홍길동B</code>로 등록된 수검자는 사번 또는 부서+출생연도가 유일하게 일치할 때만 자동 매칭(불확실 시 확인 팝업)<br>
+          • <strong>신규 수검자 + 정상(A):</strong> DB 용량 절감을 위해 자동 제외
         </div>
 
         <div class="form-row">
@@ -283,9 +416,9 @@
       <div class="card-box">
         <div class="section-title" style="margin-top:0;">2. 인사기록카드 (.xls/.xlsx) 보안 연동</div>
         <div class="info-box info-box-success" style="font-size:12.5px;">
-          <strong>개인정보 화이트리스트 보호 적용:</strong><br>
-          • <strong>자동 폐기:</strong> 주민등록번호, 주소, 휴대폰번호, 긴급연락처, Email, RFNO 등은 메모리에서 즉시 폐기 (DB 저장 안 함)<br>
-          • <strong>EMR 반영:</strong> 기존 유소견자의 사번, 최신 부서, 직책, 생년월일, 재직/퇴직 상태만 안전하게 업데이트
+          <strong>화이트리스트 보안 연동 &amp; 동명이인(A/B/C) 보수적 식별:</strong><br>
+          • <strong>자동 폐기:</strong> 주민등록번호, 주소, 긴급연락처, Email, RFNO는 메모리에서 즉시 폐기<br>
+          • <strong>EMR 반영:</strong> 사번, 성명(알파벳 기호 포함), 부서, 직책, 생년월일, 입사일자, 전화번호, 재직/퇴직 상태 업데이트 (전화번호 포함으로 DB 내보내기 시 비밀번호 암호화 필수)
         </div>
 
         <label class="btn btn-success btn-full" style="cursor:pointer;">
@@ -297,7 +430,7 @@
       </div>
     </main>
 
-    <!-- [탭 3] 통계 / 보고서 -->
+    <!-- [탭 4] 통계 / 보고서 -->
     <main id="viewStats" class="main-content hidden">
       <div class="card-box">
         <div class="form-row">
@@ -340,7 +473,7 @@
       </div>
     </main>
 
-    <!-- [탭 4] DB 관리 -->
+    <!-- [탭 5] DB 관리 -->
     <main id="viewDb" class="main-content hidden">
       <div class="card-box">
         <div class="section-title" style="margin-top:0;">현재 통합 DB 상태</div>
@@ -348,12 +481,15 @@
       </div>
 
       <div class="card-box">
-        <div class="section-title" style="margin-top:0;">오프라인 AES-256 비밀번호 암호화</div>
-        <div class="form-group">
-          <label class="form-label" for="dbPasswordInput">DB 암호화 비밀번호 (선택 · 입력 시 AES-256-GCM 암호화 저장)</label>
-          <input type="password" id="dbPasswordInput" class="form-control" placeholder="비밀번호를 입력하면 암호화되어 저장됩니다">
+        <div class="section-title" style="margin-top:0;">오프라인 AES-256 비밀번호 암호화 (필수)</div>
+        <div class="info-box info-box-warn" style="font-size:12.5px;">
+          개인정보(전화번호·생년월일·건강정보) 보호를 위해 <strong>비밀번호를 반드시 입력해야</strong> DB 파일(.json)을 저장할 수 있습니다.
         </div>
-        <button id="btnSaveDbJson" class="btn btn-primary btn-full">DB 저장 (.json 다운로드)</button>
+        <div class="form-group">
+          <label class="form-label" for="dbPasswordInput">DB 암호화 비밀번호 (필수 · AES-256-GCM 암호화)</label>
+          <input type="password" id="dbPasswordInput" class="form-control" placeholder="비밀번호를 입력하세요 (공란 저장 불가)">
+        </div>
+        <button id="btnSaveDbJson" class="btn btn-primary btn-full">암호화 DB 저장 (.json 다운로드)</button>
       </div>
 
       <div class="card-box">
@@ -391,6 +527,8 @@
       </div>
 
       <div class="main-content" style="padding-bottom:36px;">
+        <div id="detailHrStrip" class="detail-hr-strip hidden"></div>
+
         <div class="section-title" style="margin-top:4px;">검사항목별 수치 추이 (배치전·특수·일반 통합)</div>
         <div id="detailTrendNotice" class="info-box info-box-warn hidden" style="font-size:12px;">
           ※ 수검일(검진일자)이 없는 검진이 포함되어 있습니다. 동일 연도 내 선후 비교 시 검진구분과 날짜를 확인하세요.
@@ -434,19 +572,23 @@
     <nav id="bottomNav" class="bottom-nav">
       <button class="nav-btn active" data-tab="search">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <span>수검자 검색</span>
+        <span>검색</span>
+      </button>
+      <button class="nav-btn" data-tab="roster">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>명단추출</span>
       </button>
       <button class="nav-btn" data-tab="sync">
         <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        <span>업데이트/연동</span>
+        <span>업데이트</span>
       </button>
       <button class="nav-btn" data-tab="stats">
         <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        <span>통계/보고서</span>
+        <span>통계</span>
       </button>
       <button class="nav-btn" data-tab="db">
         <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-        <span>DB 관리</span>
+        <span>DB관리</span>
       </button>
     </nav>
   </div>
@@ -502,7 +644,9 @@
       searchQuery: "",
       activeFilter: "ALL",
       selectedPatientId: null,
-      pendingConfirmCallback: null
+      pendingConfirmCallback: null,
+      rosterSelectedIds: new Set(),
+      rosterCurrentRows: []
     };
 
     const ITEM_ALIASES = [
@@ -542,6 +686,18 @@
       return s;
     }
 
+    // 동명이인 알파벳 기호 분리 (예: "홍길동B" -> base: "홍길동", suffix: "B")
+    function splitNameSuffix(rawName) {
+      const s = String(rawName || "").trim();
+      const m = s.match(/^([가-힣]{2,5})\s*([A-Z])$/);
+      if (m) return { full: m[1] + m[2], base: m[1], suffix: m[2] };
+      return { full: s, base: s, suffix: "" };
+    }
+
+    function normalizeDept(dept) {
+      return String(dept || "").replace(/\s+/g, "").toLowerCase();
+    }
+
     function parseResultAndRef(rawStr) {
       const s = String(rawStr || "").trim();
       if (!s) return { value: "", numValue: null, ref: "" };
@@ -555,16 +711,64 @@
 
     function parseExcelDate(val) {
       if (val === null || val === undefined || val === "") return "";
-      if (typeof val === "number" && val > 20000 && val < 70000) {
+      if (typeof val === "number" && val > 5000 && val < 70000) {
         const d = new Date(Math.round((val - 25569) * 86400 * 1000));
         return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
       }
       const s = String(val).trim();
-      const m = s.match(/(20\d{2})[.\-\/년\s]+(\d{1,2})[.\-\/월\s]+(\d{1,2})/);
-      if (m) return `${m[1]}-${String(m[2]).padStart(2, "0")}-${String(m[3]).padStart(2, "0")}`;
-      const m8 = s.match(/^(20\d{2})(\d{2})(\d{2})$/);
+      const m4 = s.match(/((?:19|20)\d{2})[.\-\/년\s]+(\d{1,2})[.\-\/월\s]+(\d{1,2})/);
+      if (m4) return `${m4[1]}-${String(m4[2]).padStart(2, "0")}-${String(m4[3]).padStart(2, "0")}`;
+      const m8 = s.match(/^((?:19|20)\d{2})(\d{2})(\d{2})$/);
       if (m8) return `${m8[1]}-${m8[2]}-${m8[3]}`;
       return "";
+    }
+
+    function parseBirthInfo(val) {
+      if (val === null || val === undefined || val === "") return { birthDate: "", birthYear: 0 };
+      const fullDate = parseExcelDate(val);
+      if (fullDate) return { birthDate: fullDate, birthYear: Number(fullDate.slice(0, 4)) };
+
+      const s = String(val).trim();
+      const curYear = new Date().getFullYear();
+
+      // 6자리 YYMMDD (예: 830206)
+      const m6 = s.match(/^(\d{2})(\d{2})(\d{2})$/);
+      if (m6) {
+        const yy = Number(m6[1]);
+        const mm = Number(m6[2]);
+        const dd = Number(m6[3]);
+        if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) {
+          const yyyy = (2000 + yy > curYear) ? (1900 + yy) : (2000 + yy);
+          return { birthDate: `${yyyy}-${m6[2]}-${m6[3]}`, birthYear: yyyy };
+        }
+      }
+
+      // 2자리 구분자 YY-MM-DD / YY.MM.DD
+      const m2 = s.match(/^(\d{2})[.\-\/](\d{1,2})[.\-\/](\d{1,2})$/);
+      if (m2) {
+        const yy = Number(m2[1]);
+        const yyyy = (2000 + yy > curYear) ? (1900 + yy) : (2000 + yy);
+        return { birthDate: `${yyyy}-${String(m2[2]).padStart(2, "0")}-${String(m2[3]).padStart(2, "0")}`, birthYear: yyyy };
+      }
+
+      // 4자리 연도만 추출
+      const y4 = s.match(/(19|20)\d{2}/);
+      if (y4) return { birthDate: "", birthYear: Number(y4[0]) };
+
+      return { birthDate: "", birthYear: 0 };
+    }
+
+    function normalizePhone(val) {
+      const s = String(val || "").trim();
+      if (!s) return "";
+      const digits = s.replace(/[^0-9]/g, "");
+      if (digits.length === 11 && digits.startsWith("01")) {
+        return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+      }
+      if (digits.length === 10 && digits.startsWith("01")) {
+        return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+      }
+      return s;
     }
 
     function escapeHtml(str) {
@@ -579,7 +783,20 @@
       } catch (e) { return iso || ""; }
     }
     function formatVersion(v) { return "v" + String(v || 1).padStart(2, "0"); }
-    function getCurrentAge(p) { const y = new Date().getFullYear(); return p.estBirthYear ? (y - Number(p.estBirthYear)) : (p.baseAge || "-"); }
+    function getBirthYearValue(p) {
+      if (p.birthDate && /^\d{4}/.test(p.birthDate)) return Number(p.birthDate.slice(0, 4));
+      return p.estBirthYear ? Number(p.estBirthYear) : 0;
+    }
+    function getCurrentAge(p) {
+      const y = new Date().getFullYear();
+      const by = getBirthYearValue(p);
+      return by ? (y - by) : (p.baseAge || "-");
+    }
+    function getBirthDisplay(p) {
+      if (p.birthDate) return p.birthDate;
+      if (p.estBirthYear) return `${p.estBirthYear}년생(추정)`;
+      return "";
+    }
 
     function getExamSortKey(ex) { return ex.examDate ? ex.examDate : `${ex.year || 0}-00-00`; }
     function formatExamDateLabel(ex) { return ex.examDate ? ex.examDate : `${ex.year}년 (수검일 미상)`; }
@@ -631,7 +848,7 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
     }
 
     function getHomonymSet(patients) {
@@ -648,6 +865,16 @@
     function getLatestExam(p) {
       const arr = getSortedExamsDesc(p);
       return arr.length > 0 ? arr[0] : null;
+    }
+
+    function getExamRiskRank(exam) {
+      if (!exam) return 5;
+      if (exam.status === "정상확인") return 4;
+      if (exam.status === "종합A_미확인" || exam.status === "정상회복") return 3;
+      const codes = (exam.findings || []).flatMap(f => f.codes || []);
+      if (codes.some(c => c.startsWith("D"))) return 1;
+      if (codes.some(c => c.startsWith("C"))) return 2;
+      return 4;
     }
 
     function renderCodeBadge(code) {
@@ -814,7 +1041,7 @@
             curActiveCode = "";
 
             const estBirthYear = curAge > 0 ? (examYear - curAge) : 0;
-            curPersonKey = curEmp ? `EMP_${curEmp}` : `${curName}_${estBirthYear}_${curGender}`;
+            curPersonKey = curEmp ? `EMP_${curEmp}` : `${curName}_${curDept}_${estBirthYear}_${curGender}`;
 
             if (!parsedPeople.has(curPersonKey)) {
               parsedPeople.set(curPersonKey, {
@@ -887,21 +1114,72 @@
         let cntNewCD = 0, cntUpdatedCD = 0, cntFollowA = 0, cntIgnoredNewA = 0, cntTotalMeas = 0;
 
         for (const pObj of parsedPeople.values()) {
-          let matchedPatient = pObj.empNo ? appState.db.patients.find(p => p.empNo && p.empNo === pObj.empNo) : null;
+          let matchedPatient = null;
+
+          // 조건 1: 사번 정확 일치
+          if (pObj.empNo) {
+            matchedPatient = appState.db.patients.find(p => p.empNo && p.empNo === pObj.empNo) || null;
+          }
+
+          // 조건 2 & 3: 기본명(알파벳 기호 제외) 기준 보수적 식별
           if (!matchedPatient) {
-            const exact = appState.db.patients.filter(p =>
-              p.name === pObj.name &&
-              (!pObj.estBirthYear || !p.estBirthYear || Math.abs(p.estBirthYear - pObj.estBirthYear) <= 1) &&
-              (!pObj.gender || !p.gender || p.gender === pObj.gender)
-            );
-            if (exact.length === 1) matchedPatient = exact[0];
-            else {
-              const sameName = appState.db.patients.filter(p => p.name === pObj.name);
-              if (sameName.length > 0 && pObj.hasCD) {
-                const opts = sameName.map(sp => ({ title: `기존 등록자: ${sp.name} (${sp.dept})`, sub: `${sp.gender} · ${sp.estBirthYear}년생 추정 ${sp.empNo ? "· 사번 " + sp.empNo : ""}`, value: sp.id }));
-                opts.push({ title: `신규 동명이인으로 별도 등록`, sub: `${pObj.name} (${pObj.dept} · ${pObj.estBirthYear}년생 추정)`, value: "__NEW__" });
-                const chosenId = await askHomonymChoice(`<strong>${escapeHtml(pObj.name)}</strong> (${escapeHtml(pObj.dept)}, ${pObj.baseAge}세)님이 기존 DB의 동명이인과 일치하는지 선택해 주세요.`, opts);
-                if (chosenId !== "__NEW__") matchedPatient = appState.db.patients.find(p => p.id === chosenId);
+            const pObjNameInfo = splitNameSuffix(pObj.name);
+            const byBase = appState.db.patients.filter(p => splitNameSuffix(p.name).base === pObjNameInfo.base);
+
+            if (byBase.length === 1) {
+              const cand = byBase[0];
+              const candYear = getBirthYearValue(cand);
+              const birthOk = !pObj.estBirthYear || !candYear || Math.abs(candYear - pObj.estBirthYear) <= 1;
+              const genderOk = !pObj.gender || !cand.gender || cand.gender === pObj.gender;
+              const suffixConflict = pObjNameInfo.suffix && splitNameSuffix(cand.name).suffix && pObjNameInfo.suffix !== splitNameSuffix(cand.name).suffix;
+
+              if (birthOk && genderOk && !suffixConflict) {
+                matchedPatient = cand;
+              } else if (pObj.hasCD) {
+                const opts = [{
+                  title: `기존 등록자: ${cand.name} (${cand.dept || "부서미상"})`,
+                  sub: `${cand.gender || "-"} · ${getBirthDisplay(cand) || "생년미상"}${cand.empNo ? " · 사번 " + cand.empNo : ""}`,
+                  value: cand.id
+                }, {
+                  title: `신규 동명이인으로 별도 등록`,
+                  sub: `${pObj.name} (${pObj.dept} · ${pObj.estBirthYear || "?"}년생 추정)`,
+                  value: "__NEW__"
+                }];
+                const chosenId = await askHomonymChoice(
+                  `검진자 <strong>${escapeHtml(pObj.name)}</strong> (${escapeHtml(pObj.dept)}, ${pObj.baseAge}세)님이 기존 등록자와 동일인인지 확인해 주세요.`,
+                  opts
+                );
+                if (chosenId !== "__NEW__") matchedPatient = cand;
+              }
+            } else if (byBase.length > 1) {
+              // 보수적 3중 일치: (알파벳 일치 시 우선) + 출생연도(±1) + 부서 정규화 일치 + 성별 호환
+              const tripleMatches = byBase.filter(cand => {
+                const candYear = getBirthYearValue(cand);
+                const birthOk = candYear > 0 && pObj.estBirthYear > 0 && Math.abs(candYear - pObj.estBirthYear) <= 1;
+                const deptOk = cand.dept && pObj.dept && normalizeDept(cand.dept) === normalizeDept(pObj.dept);
+                const genderOk = !pObj.gender || !cand.gender || cand.gender === pObj.gender;
+                const suffixOk = !pObjNameInfo.suffix || splitNameSuffix(cand.name).suffix === pObjNameInfo.suffix;
+                return birthOk && deptOk && genderOk && suffixOk;
+              });
+
+              if (tripleMatches.length === 1) {
+                matchedPatient = tripleMatches[0];
+              } else if (pObj.hasCD) {
+                const opts = byBase.map(sp => ({
+                  title: `기존 등록자: ${sp.name} (${sp.dept || "부서미상"})`,
+                  sub: `${sp.gender || "-"} · ${getBirthDisplay(sp) || "생년미상"}${sp.empNo ? " · 사번 " + sp.empNo : ""} · ${sp.status || "재직"}`,
+                  value: sp.id
+                }));
+                opts.push({
+                  title: `신규 동명이인으로 별도 등록`,
+                  sub: `${pObj.name} (${pObj.dept} · ${pObj.estBirthYear || "?"}년생 추정)`,
+                  value: "__NEW__"
+                });
+                const chosenId = await askHomonymChoice(
+                  `동명이인 후보가 여러 명입니다. <strong>${escapeHtml(pObj.name)}</strong> (${escapeHtml(pObj.dept)}, ${pObj.baseAge}세 / ${pObj.estBirthYear || "?"}년생 추정)님과 일치하는 대상을 선택해 주세요.`,
+                  opts
+                );
+                if (chosenId !== "__NEW__") matchedPatient = appState.db.patients.find(p => p.id === chosenId) || null;
               }
             }
           }
@@ -910,7 +1188,10 @@
 
           const measurementsArr = Array.from(pObj.measurementMap.values());
           cntTotalMeas += measurementsArr.length;
-          const pid = matchedPatient ? matchedPatient.id : (pObj.empNo ? "EMP_" + pObj.empNo : `${pObj.name}_${pObj.estBirthYear}_${pObj.gender}`);
+          const uniqueSuffix = Math.random().toString(36).slice(2, 6);
+          const pid = matchedPatient
+            ? matchedPatient.id
+            : (pObj.empNo ? "EMP_" + pObj.empNo : `${pObj.name}_${pObj.estBirthYear}_${pObj.gender}_${uniqueSuffix}`);
           const dateTag = pObj.examDate ? `_${pObj.examDate}` : "";
           const examId = `${examYear}_${examType}${dateTag}_${pid}`;
           const hazardsArr = Array.from(pObj.hazards);
@@ -951,11 +1232,13 @@
           if (!matchedPatient) {
             appState.db.patients.push({
               id: pid, name: pObj.name, dept: pObj.dept, position: "", empNo: pObj.empNo, gender: pObj.gender,
-              baseYear: examYear, baseAge: pObj.baseAge, estBirthYear: pObj.estBirthYear, status: "재직", resignDate: "",
+              baseYear: examYear, baseAge: pObj.baseAge, estBirthYear: pObj.estBirthYear,
+              birthDate: "", hireDate: "", phone: "", status: "재직", resignDate: "",
               exams: [newExamRecord], consults: []
             });
             cntNewCD++;
           } else {
+            // 기존 DB에 알파벳 기호(예: 홍길동B)가 붙어 있다면 검진파일의 일반 이름으로 덮어쓰지 않음
             if (pObj.dept) matchedPatient.dept = pObj.dept;
             if (pObj.empNo && !matchedPatient.empNo) matchedPatient.empNo = pObj.empNo;
             if (!matchedPatient.exams) matchedPatient.exams = [];
@@ -966,7 +1249,7 @@
           }
         }
 
-        markDirtyAndPersist(); renderPatientList(); renderStatsTab();
+        markDirtyAndPersist(); renderPatientList(); renderRosterTab(); renderStatsTab();
         const reportEl = document.getElementById("examImportReport");
         reportEl.innerHTML = `
           <strong>[${examYear}년 ${escapeHtml(examType)} / ${isSeparateResultCol ? "일반검진 포맷" : "특수·배치전 포맷"}] 완료</strong><br>
@@ -983,17 +1266,6 @@
       }
     }
 
-    function parseBirthYear(val) {
-      if (!val) return 0;
-      if (typeof val === "number" && val > 10000) return new Date(Math.round((val - 25569) * 86400 * 1000)).getUTCFullYear();
-      const s = String(val).trim();
-      const y4 = s.match(/(19|20)\d{2}/);
-      if (y4) return Number(y4[0]);
-      const y2 = s.match(/(\d{2})\s*$/);
-      if (y2) { const num = Number(y2[1]); return num > 30 ? 1900 + num : 2000 + num; }
-      return 0;
-    }
-
     async function handleHrExcelUpload(file) {
       if (typeof XLSX === "undefined") { showToast("SheetJS 라이브러리가 없어 엑셀을 읽을 수 없습니다."); return; }
       try {
@@ -1001,7 +1273,9 @@
         const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: "" });
         if (!rows || rows.length < 2) { showToast("인사기록카드 데이터가 비어 있습니다."); return; }
 
-        let headerIdx = -1, idxStatus = -1, idxEmp = -1, idxName = -1, idxPos = -1, idxDept = -1, idxBirth = -1, idxResign = -1;
+        let headerIdx = -1, idxStatus = -1, idxEmp = -1, idxName = -1, idxPos = -1, idxDept = -1;
+        let idxBirth = -1, idxHire = -1, idxResign = -1, idxPhone = -1;
+
         for (let r = 0; r < Math.min(10, rows.length); r++) {
           const norm = rows[r].map(c => String(c).replace(/\s+/g, ""));
           const iName = norm.findIndex(c => c === "성명");
@@ -1012,7 +1286,12 @@
             idxPos = norm.findIndex(c => c === "직책" || c === "직급");
             idxDept = norm.findIndex(c => c === "부서" || c === "공정");
             idxBirth = norm.findIndex(c => c.includes("생년월일"));
-            idxResign = norm.findIndex(c => c.includes("퇴직일자"));
+            idxHire = norm.findIndex(c => c.includes("입사일") || c.includes("입사년월"));
+            idxResign = norm.findIndex(c => c.includes("퇴직일"));
+            idxPhone = norm.findIndex(c =>
+              !c.includes("긴급") &&
+              (c.includes("휴대폰") || c.includes("핸드폰") || c.includes("휴대전화") || c.includes("전화번호") || c === "연락처" || c === "전화")
+            );
             break;
           }
         }
@@ -1020,44 +1299,117 @@
 
         const sessionHr = [];
         for (let i = headerIdx + 1; i < rows.length; i++) {
-          const row = rows[i]; const name = String(row[idxName] || "").trim();
+          const row = rows[i];
+          const name = String(row[idxName] || "").trim();
           if (!name) continue;
           const rawStatus = idxStatus !== -1 ? String(row[idxStatus] || "").trim() : "재직";
+          const birthInfo = idxBirth !== -1 ? parseBirthInfo(row[idxBirth]) : { birthDate: "", birthYear: 0 };
           sessionHr.push({
-            empNo: String(row[idxEmp] || "").trim(), name,
+            empNo: String(row[idxEmp] || "").trim(),
+            name,
+            baseName: splitNameSuffix(name).base,
             dept: idxDept !== -1 ? String(row[idxDept] || "").trim() : "",
             position: idxPos !== -1 ? String(row[idxPos] || "").trim() : "",
-            birthYear: idxBirth !== -1 ? parseBirthYear(row[idxBirth]) : 0,
+            birthDate: birthInfo.birthDate,
+            birthYear: birthInfo.birthYear,
+            hireDate: idxHire !== -1 ? (parseExcelDate(row[idxHire]) || String(row[idxHire] || "").trim()) : "",
+            phone: idxPhone !== -1 ? normalizePhone(row[idxPhone]) : "",
             status: rawStatus.includes("퇴직") ? "퇴직" : "재직",
-            resignDate: idxResign !== -1 ? String(row[idxResign] || "").trim() : ""
+            resignDate: idxResign !== -1 ? (parseExcelDate(row[idxResign]) || String(row[idxResign] || "").trim()) : ""
           });
         }
 
         appState.hrSessionCache = sessionHr;
         document.getElementById("hrSessionBadge").classList.remove("hidden");
-        let updatedCount = 0, resignedCount = 0;
+        let updatedCount = 0, resignedCount = 0, renamedCount = 0, skippedAmbiguous = 0;
 
         for (const p of appState.db.patients) {
-          let match = p.empNo ? sessionHr.find(h => h.empNo === p.empNo) : null;
+          let match = null;
+          const pNameInfo = splitNameSuffix(p.name);
+          const pBirthYear = getBirthYearValue(p);
+
+          // 조건 1: 사번 정확 일치
+          if (p.empNo) {
+            const byEmp = sessionHr.filter(h => h.empNo && h.empNo === p.empNo);
+            if (byEmp.length === 1) match = byEmp[0];
+          }
+
+          // 조건 2 & 3: 기본명(홍길동B -> 홍길동) 기준 보수적 식별
           if (!match) {
-            const byName = sessionHr.filter(h => h.name === p.name);
-            if (byName.length === 1) match = byName[0];
-            else if (byName.length > 1) {
-              const byBirth = byName.filter(h => h.birthYear && p.estBirthYear && Math.abs(h.birthYear - p.estBirthYear) <= 1);
-              if (byBirth.length === 1) match = byBirth[0];
-              else {
-                const opts = byName.map((h, idx) => ({ title: `${h.name} (${h.dept} ${h.position})`, sub: `사번: ${h.empNo || "없음"} · ${h.birthYear || "?"}년생 · ${h.status}`, value: idx }));
-                opts.push({ title: "매칭 건너뛰기", sub: "이번에는 업데이트하지 않음", value: -1 });
-                const chosenIdx = await askHomonymChoice(`EMR 등록자 <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.dept)}, ${p.estBirthYear}년생 추정)와 일치하는 인사카드 항목을 선택하세요.`, opts);
-                if (chosenIdx !== -1) match = byName[chosenIdx];
+            const byBase = sessionHr.filter(h => h.baseName === pNameInfo.base);
+
+            if (byBase.length === 1) {
+              // 조건 3: 인사기록 전체에 해당 기본명이 단 1명뿐이고 출생연도 충돌 없음
+              const cand = byBase[0];
+              const birthOk = !cand.birthYear || !pBirthYear || Math.abs(cand.birthYear - pBirthYear) <= 1;
+              if (birthOk) {
+                match = cand;
+              } else {
+                const opts = [{
+                  title: `${cand.name} (${cand.dept} ${cand.position})`,
+                  sub: `사번: ${cand.empNo || "없음"} · 생년월일: ${cand.birthDate || cand.birthYear || "?"} · ${cand.status}`,
+                  value: 0
+                }, {
+                  title: "매칭 건너뛰기 (변경 안 함)",
+                  sub: "출생연도가 달라 보수적으로 보류",
+                  value: -1
+                }];
+                const chosenIdx = await askHomonymChoice(
+                  `EMR 등록자 <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.dept)}, ${pBirthYear || "?"}년생 추정)과 인사카드 생년월일이 다릅니다. 동일인인지 확인해 주세요.`,
+                  opts
+                );
+                if (chosenIdx !== -1) match = byBase[chosenIdx];
+                else skippedAmbiguous++;
+              }
+            } else if (byBase.length > 1) {
+              // 이미 알파벳 기호까지 정확히 일치하고 생년월일 충돌 없는 유일 후보 우선 확인
+              const exactWithSuffix = pNameInfo.suffix
+                ? byBase.filter(h => h.name === p.name && (!h.birthYear || !pBirthYear || Math.abs(h.birthYear - pBirthYear) <= 1))
+                : [];
+
+              if (exactWithSuffix.length === 1) {
+                match = exactWithSuffix[0];
+              } else {
+                // 조건 2: 부서 + 출생연도(±1년) 모두 일치하는 유일 후보일 때만 자동 식별
+                const tripleMatches = byBase.filter(h => {
+                  const birthOk = h.birthYear > 0 && pBirthYear > 0 && Math.abs(h.birthYear - pBirthYear) <= 1;
+                  const deptOk = h.dept && p.dept && normalizeDept(h.dept) === normalizeDept(p.dept);
+                  return birthOk && deptOk;
+                });
+
+                if (tripleMatches.length === 1) {
+                  match = tripleMatches[0];
+                } else {
+                  // 보수적 처리: 자동 확정 불가 시 사용자 직접 선택 또는 건너뛰기
+                  const opts = byBase.map((h, idx) => ({
+                    title: `${h.name} (${h.dept || "부서미상"} ${h.position || ""})`,
+                    sub: `사번: ${h.empNo || "없음"} · 생년월일: ${h.birthDate || (h.birthYear ? h.birthYear + "년생" : "미상")} · 입사: ${h.hireDate || "-"} · ${h.status}`,
+                    value: idx
+                  }));
+                  opts.push({ title: "매칭 건너뛰기 (이름·정보 유지)", sub: "식별이 불확실하므로 이번에는 변경하지 않음", value: -1 });
+                  const chosenIdx = await askHomonymChoice(
+                    `동명이인 보수적 확인: EMR 등록자 <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(p.dept || "부서미상")}, ${getBirthDisplay(p) || "생년미상"})와 일치하는 인사카드 대상을 선택해 주세요.`,
+                    opts
+                  );
+                  if (chosenIdx !== -1) match = byBase[chosenIdx];
+                  else skippedAmbiguous++;
+                }
               }
             }
           }
+
           if (match) {
+            if (match.name && match.name !== p.name) {
+              p.name = match.name; // 예: 홍길동 -> 홍길동B 반영
+              renamedCount++;
+            }
             if (match.empNo) p.empNo = match.empNo;
             if (match.dept) p.dept = match.dept;
             if (match.position) p.position = match.position;
+            if (match.birthDate) p.birthDate = match.birthDate;
             if (match.birthYear) p.estBirthYear = match.birthYear;
+            if (match.hireDate) p.hireDate = match.hireDate;
+            if (match.phone) p.phone = match.phone;
             p.status = match.status;
             p.resignDate = match.status === "퇴직" ? match.resignDate : "";
             updatedCount++;
@@ -1065,11 +1417,17 @@
           }
         }
 
-        markDirtyAndPersist(); renderPatientList();
+        markDirtyAndPersist(); renderPatientList(); renderRosterTab();
         const reportEl = document.getElementById("hrImportReport");
-        reportEl.innerHTML = `<strong>민감정보(주민번호·연락처·주소 등) 자동 폐기됨</strong><br>• 인사카드 세션 캐시: ${sessionHr.length}명 (종료 시 자동 삭제)<br>• EMR 유소견자 매칭/업데이트: <strong>${updatedCount}명</strong> (퇴직자 ${resignedCount}명 반영)`;
+        reportEl.innerHTML = `
+          <strong>인사기록 보안 연동 완료 (주민번호·주소·긴급연락처·Email 폐기)</strong><br>
+          • 인사카드 로드: ${sessionHr.length}명 (종료 시 세션 캐시 자동 삭제)<br>
+          • EMR 유소견자 매칭/갱신: <strong>${updatedCount}명</strong> (퇴직자 ${resignedCount}명 반영)<br>
+          • 동명이인 기호(A/B/C) 이름 반영: <strong>${renamedCount}명</strong>${skippedAmbiguous > 0 ? ` · 보수적 건너뛰기: ${skippedAmbiguous}명` : ""}<br>
+          • 감지된 추가열: 생년월일(${idxBirth !== -1 ? "O" : "X"}), 입사일자(${idxHire !== -1 ? "O" : "X"}), 전화번호(${idxPhone !== -1 ? "O" : "X"})
+        `;
         reportEl.classList.remove("hidden");
-        showToast(`인사카드 보안 연동 완료 (${updatedCount}명 갱신)`);
+        showToast(`인사카드 연동 완료 (${updatedCount}명 갱신)`);
       } catch (err) { console.error(err); showToast("인사카드 엑셀 파싱 중 오류가 발생했습니다."); }
     }
 
@@ -1096,14 +1454,14 @@
         if (!q) return true;
         const findingText = (p.exams || []).flatMap(ex => (ex.findings || []).map(x => x.finding)).join(" ").toLowerCase();
         const measText = (p.exams || []).flatMap(ex => (ex.measurements || []).map(m => `${m.item} ${m.rawItem}`)).join(" ").toLowerCase();
-        return (p.name || "").toLowerCase().includes(q) || (p.dept || "").toLowerCase().includes(q) || (p.empNo || "").toLowerCase().includes(q) || findingText.includes(q) || measText.includes(q);
+        return (p.name || "").toLowerCase().includes(q) || (p.dept || "").toLowerCase().includes(q) || (p.empNo || "").toLowerCase().includes(q) || (p.phone || "").toLowerCase().includes(q) || findingText.includes(q) || measText.includes(q);
       });
 
       document.getElementById("resultCountText").textContent = `검색 ${filtered.length}명 / 전체 ${appState.db.patients.length}명`;
       const listEl = document.getElementById("patientList");
 
       if (appState.db.patients.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">등록된 수검자가 없습니다.<br>하단 <strong>[업데이트/연동]</strong>에서 검진 엑셀을 올리거나<br><strong>[DB 관리]</strong>에서 JSON 파일을 불러오세요.</div>`;
+        listEl.innerHTML = `<div class="empty-state">등록된 수검자가 없습니다.<br>하단 <strong>[업데이트]</strong>에서 검진 엑셀을 올리거나<br><strong>[DB관리]</strong>에서 JSON 파일을 불러오세요.</div>`;
         return;
       }
       if (filtered.length === 0) {
@@ -1134,7 +1492,7 @@
                   <span class="badge ${isResigned ? "badge-resigned" : "badge-active"}">${isResigned ? "퇴직" : "재직"}</span>
                   ${isHomonym ? `<span class="badge badge-homonym">동명이인 주의</span>` : ""}
                 </div>
-                <div class="patient-sub">${escapeHtml(p.dept)}${p.position ? " " + escapeHtml(p.position) : ""} · ${escapeHtml(p.gender)} · ${age}세${p.empNo ? ` · 사번 ${escapeHtml(p.empNo)}` : ""}</div>
+                <div class="patient-sub">${escapeHtml(p.dept)}${p.position ? " " + escapeHtml(p.position) : ""} · ${escapeHtml(p.gender)} · ${age}세${p.birthDate ? ` (${escapeHtml(p.birthDate)})` : ""}${p.empNo ? ` · 사번 ${escapeHtml(p.empNo)}` : ""}</div>
               </div>
               <div class="badge-group">${badgesHtml}</div>
             </div>
@@ -1152,11 +1510,285 @@
       });
     }
 
+    /* ========== [탭 2] 명단추출 (필터·다중정렬·체크박스·CSV) ========== */
+    function renderRosterTab() {
+      const yearSel = document.getElementById("rosterYearSelect");
+      const deptSel = document.getElementById("rosterDeptSelect");
+
+      const years = Array.from(new Set(
+        appState.db.patients.flatMap(p => (p.exams || []).map(ex => String(ex.year)))
+      )).filter(Boolean).sort((a, b) => Number(b) - Number(a));
+
+      const prevYear = yearSel.value;
+      yearSel.innerHTML =
+        years.map(y => `<option value="${y}">${y}년</option>`).join("") +
+        `<option value="ALL">전체 연도</option>`;
+      if (prevYear && (prevYear === "ALL" || years.includes(prevYear))) {
+        yearSel.value = prevYear;
+      } else {
+        yearSel.value = years[0] || "ALL";
+      }
+
+      const depts = Array.from(new Set(
+        appState.db.patients.map(p => (p.dept || "").trim()).filter(Boolean)
+      )).sort((a, b) => a.localeCompare(b, "ko"));
+
+      const prevDept = deptSel.value;
+      deptSel.innerHTML = `<option value="ALL">전체 부서</option>` + depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+      deptSel.value = (prevDept && (prevDept === "ALL" || depts.includes(prevDept))) ? prevDept : "ALL";
+
+      renderRosterList();
+    }
+
+    function getSortCriteria() {
+      return [1, 2, 3].map(idx => ({
+        field: document.getElementById(`sortField${idx}`).value,
+        dir: document.getElementById(`sortDir${idx}`).getAttribute("data-dir") || "asc"
+      })).filter(c => c.field && c.field !== "none");
+    }
+
+    function compareRosterRows(a, b, criteria) {
+      for (const { field, dir } of criteria) {
+        let cmp = 0;
+        if (field === "dept") {
+          cmp = (a.patient.dept || "").localeCompare(b.patient.dept || "", "ko");
+        } else if (field === "name") {
+          cmp = (a.patient.name || "").localeCompare(b.patient.name || "", "ko");
+        } else if (field === "consultStatus") {
+          // 오름차순: 미상담(0) -> 상담완료(1), 내림차순: 상담완료(1) -> 미상담(0)
+          cmp = (a.consultDone ? 1 : 0) - (b.consultDone ? 1 : 0);
+        } else if (field === "lastConsultDate") {
+          cmp = (a.lastConsultDate || "").localeCompare(b.lastConsultDate || "");
+        } else if (field === "latestExamDate") {
+          cmp = (a.latestExamSortKey || "").localeCompare(b.latestExamSortKey || "");
+        } else if (field === "riskCode") {
+          cmp = a.riskRank - b.riskRank;
+        }
+        if (cmp !== 0) return dir === "asc" ? cmp : -cmp;
+      }
+      return (a.patient.name || "").localeCompare(b.patient.name || "", "ko");
+    }
+
+    function updateRosterSelectAllUI() {
+      const visibleIds = appState.rosterCurrentRows.map(r => r.patient.id);
+      const selectedVisibleCount = visibleIds.filter(id => appState.rosterSelectedIds.has(id)).length;
+      const selectAllEl = document.getElementById("rosterSelectAll");
+
+      if (visibleIds.length === 0 || selectedVisibleCount === 0) {
+        selectAllEl.checked = false;
+        selectAllEl.indeterminate = false;
+      } else if (selectedVisibleCount === visibleIds.length) {
+        selectAllEl.checked = true;
+        selectAllEl.indeterminate = false;
+      } else {
+        selectAllEl.checked = false;
+        selectAllEl.indeterminate = true;
+      }
+
+      document.getElementById("rosterSelectedCount").textContent = `선택 ${selectedVisibleCount} / 표시 ${visibleIds.length}명`;
+    }
+
+    function renderRosterList() {
+      const selYear = document.getElementById("rosterYearSelect").value || "ALL";
+      const selDept = document.getElementById("rosterDeptSelect").value || "ALL";
+      const selConsult = document.getElementById("rosterConsultSelect").value || "ALL";
+      const selStatus = document.getElementById("rosterStatusSelect").value || "ACTIVE";
+
+      const rows = [];
+      appState.db.patients.forEach(p => {
+        const isResigned = p.status === "퇴직";
+        if (selStatus === "ACTIVE" && isResigned) return;
+        if (selStatus === "RESIGNED" && !isResigned) return;
+        if (selDept !== "ALL" && (p.dept || "").trim() !== selDept) return;
+
+        // 특정 연도 선택 시: 해당 연도 검진 기록이 없는 사람은 휴직/상담불가로 제외
+        const yearExams = selYear === "ALL"
+          ? getSortedExamsDesc(p)
+          : getSortedExamsDesc(p).filter(ex => String(ex.year) === selYear);
+        if (selYear !== "ALL" && yearExams.length === 0) return;
+
+        const targetConsults = (p.consults || [])
+          .filter(c => selYear === "ALL" || String(c.date || "").startsWith(selYear))
+          .slice()
+          .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+        const consultDone = targetConsults.length > 0;
+        if (selConsult === "DONE" && !consultDone) return;
+        if (selConsult === "NONE" && consultDone) return;
+
+        const latestExam = yearExams[0] || getLatestExam(p);
+        rows.push({
+          patient: p,
+          consultDone,
+          consultCount: targetConsults.length,
+          consults: targetConsults,
+          lastConsultDate: targetConsults[0] ? targetConsults[0].date : "",
+          latestExam,
+          latestExamSortKey: latestExam ? getExamSortKey(latestExam) : "",
+          riskRank: getExamRiskRank(latestExam)
+        });
+      });
+
+      const criteria = getSortCriteria();
+      rows.sort((a, b) => compareRosterRows(a, b, criteria));
+      appState.rosterCurrentRows = rows;
+
+      const listEl = document.getElementById("rosterList");
+      if (appState.db.patients.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">등록된 수검자가 없습니다.<br><strong>[업데이트]</strong> 또는 <strong>[DB관리]</strong>에서 데이터를 불러오세요.</div>`;
+        updateRosterSelectAllUI();
+        return;
+      }
+      if (rows.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">선택한 필터 조건에 해당하는 수검자가 없습니다.</div>`;
+        updateRosterSelectAllUI();
+        return;
+      }
+
+      listEl.innerHTML = rows.map(r => {
+        const p = r.patient;
+        const checked = appState.rosterSelectedIds.has(p.id);
+        const isResigned = p.status === "퇴직";
+        const age = getCurrentAge(p);
+        const birthText = getBirthDisplay(p);
+        const examCodes = r.latestExam
+          ? (r.latestExam.status === "정상확인"
+              ? renderCodeBadge("A_VERIFIED")
+              : (r.latestExam.status === "종합A_미확인" || r.latestExam.status === "정상회복")
+                ? renderCodeBadge("A_UNVERIFIED")
+                : Array.from(new Set((r.latestExam.findings || []).flatMap(f => f.codes || []))).map(renderCodeBadge).join(""))
+          : "";
+
+        return `
+          <div class="roster-item ${checked ? "selected" : ""} ${isResigned ? "resigned" : ""}" data-id="${escapeHtml(p.id)}">
+            <input type="checkbox" class="roster-checkbox roster-row-check" data-id="${escapeHtml(p.id)}" ${checked ? "checked" : ""}>
+            <div class="roster-item-body">
+              <div class="roster-item-top">
+                <span class="roster-item-name">${escapeHtml(p.name)}</span>
+                <span class="badge ${r.consultDone ? "badge-consult-done" : "badge-consult-none"}">${r.consultDone ? `상담완료 (${r.consultCount})` : "미상담"}</span>
+                ${isResigned ? `<span class="badge badge-resigned">퇴직</span>` : ""}
+              </div>
+              <div class="roster-item-sub">
+                ${escapeHtml(p.dept || "부서미상")}${p.position ? " " + escapeHtml(p.position) : ""} · ${age}세${birthText ? ` (${escapeHtml(birthText)})` : ""}
+              </div>
+              <div class="roster-item-meta">
+                ${examCodes}
+                <span>${r.lastConsultDate ? `최근상담: ${escapeHtml(r.lastConsultDate)}` : (r.latestExam ? `검진: ${escapeHtml(formatExamDateLabel(r.latestExam))}` : "")}</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm btn-roster-detail" data-id="${escapeHtml(p.id)}">차트</button>
+          </div>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".roster-item").forEach(item => {
+        item.addEventListener("click", (e) => {
+          if (e.target.closest(".btn-roster-detail") || e.target.classList.contains("roster-row-check")) return;
+          const id = item.getAttribute("data-id");
+          toggleRosterRowSelection(id, item);
+        });
+      });
+
+      listEl.querySelectorAll(".roster-row-check").forEach(chk => {
+        chk.addEventListener("change", (e) => {
+          const id = chk.getAttribute("data-id");
+          const item = chk.closest(".roster-item");
+          if (chk.checked) appState.rosterSelectedIds.add(id);
+          else appState.rosterSelectedIds.delete(id);
+          if (item) item.classList.toggle("selected", chk.checked);
+          updateRosterSelectAllUI();
+        });
+      });
+
+      listEl.querySelectorAll(".btn-roster-detail").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openPatientDetail(btn.getAttribute("data-id"));
+        });
+      });
+
+      updateRosterSelectAllUI();
+    }
+
+    function toggleRosterRowSelection(id, itemEl) {
+      const chk = itemEl.querySelector(".roster-row-check");
+      const next = !appState.rosterSelectedIds.has(id);
+      if (next) appState.rosterSelectedIds.add(id);
+      else appState.rosterSelectedIds.delete(id);
+      if (chk) chk.checked = next;
+      itemEl.classList.toggle("selected", next);
+      updateRosterSelectAllUI();
+    }
+
+    function exportRosterDeptCsv() {
+      const selectedRows = appState.rosterCurrentRows.filter(r => appState.rosterSelectedIds.has(r.patient.id));
+      if (selectedRows.length === 0) {
+        showToast("CSV로 내보낼 대상자를 먼저 체크해 주세요.");
+        return;
+      }
+      const selYear = document.getElementById("rosterYearSelect").value || "ALL";
+      const yearLabel = selYear === "ALL" ? "전체연도" : `${selYear}년`;
+      const csvRows = [
+        ["연번", "부서", "성명", "생년월일", "나이", "상담여부", "최근상담일"].map(toCsvCell).join(",")
+      ];
+      selectedRows.forEach((r, idx) => {
+        const p = r.patient;
+        csvRows.push([
+          idx + 1,
+          p.dept || "",
+          p.name || "",
+          getBirthDisplay(p),
+          getCurrentAge(p),
+          r.consultDone ? "상담완료" : "미상담",
+          r.lastConsultDate || ""
+        ].map(toCsvCell).join(","));
+      });
+      const fname = `부서전달_상담명단_${yearLabel}_${formatDateYYYYMMDD(new Date()).replace(/-/g, "")}.csv`;
+      downloadFile(fname, "\uFEFF" + csvRows.join("\r\n"), "text/csv;charset=utf-8;");
+      showToast(`부서 전달용 명단 CSV 저장 (${selectedRows.length}명)`);
+    }
+
+    function exportRosterConsultCsv() {
+      const selectedRows = appState.rosterCurrentRows.filter(r => appState.rosterSelectedIds.has(r.patient.id));
+      if (selectedRows.length === 0) {
+        showToast("CSV로 내보낼 대상자를 먼저 체크해 주세요.");
+        return;
+      }
+      const selYear = document.getElementById("rosterYearSelect").value || "ALL";
+      const yearLabel = selYear === "ALL" ? "전체연도" : `${selYear}년`;
+      const csvRows = [
+        ["상담일자", "부서", "성명", "생년월일", "나이", "사번", "직책", "입사일자", "전화번호", "상담자", "상담내용"].map(toCsvCell).join(",")
+      ];
+      let totalLines = 0;
+      selectedRows.forEach(r => {
+        const p = r.patient;
+        if (r.consults.length === 0) {
+          csvRows.push([
+            "", p.dept || "", p.name || "", getBirthDisplay(p), getCurrentAge(p),
+            p.empNo || "", p.position || "", p.hireDate || "", p.phone || "", "", "(미상담)"
+          ].map(toCsvCell).join(","));
+          totalLines++;
+        } else {
+          r.consults.forEach(c => {
+            csvRows.push([
+              c.date || "", p.dept || "", p.name || "", getBirthDisplay(p), getCurrentAge(p),
+              p.empNo || "", p.position || "", p.hireDate || "", p.phone || "", c.author || "", c.content || ""
+            ].map(toCsvCell).join(","));
+            totalLines++;
+          });
+        }
+      });
+      const fname = `건강상담내역_${yearLabel}_${formatDateYYYYMMDD(new Date()).replace(/-/g, "")}.csv`;
+      downloadFile(fname, "\uFEFF" + csvRows.join("\r\n"), "text/csv;charset=utf-8;");
+      showToast(`상담내역 CSV 저장 (${selectedRows.length}명 / ${totalLines}행)`);
+    }
+
+    /* ========== 수검자 상세 뷰 ========== */
     function openPatientDetail(patientId) {
       appState.selectedPatientId = patientId;
       document.getElementById("mainHeader").classList.add("hidden");
       document.getElementById("bottomNav").classList.add("hidden");
-      ["viewSearch", "viewSync", "viewStats", "viewDb"].forEach(id => document.getElementById(id).classList.add("hidden"));
+      ["viewSearch", "viewRoster", "viewSync", "viewStats", "viewDb"].forEach(id => document.getElementById(id).classList.add("hidden"));
       document.getElementById("viewDetail").classList.remove("hidden");
       resetConsultForm(); renderPatientDetail(); window.scrollTo(0, 0);
     }
@@ -1246,7 +1878,17 @@
       if (!p) return;
       const isResigned = p.status === "퇴직";
       document.getElementById("detailName").innerHTML = `${escapeHtml(p.name)} <span class="badge ${isResigned ? "badge-resigned" : "badge-active"}">${isResigned ? "퇴직" : "재직"}</span>`;
-      document.getElementById("detailMeta").textContent = `${p.dept}${p.position ? " " + p.position : ""} · ${p.gender} · ${getCurrentAge(p)}세 (${p.estBirthYear}년생) ${p.empNo ? "· 사번 " + p.empNo : ""}`;
+      document.getElementById("detailMeta").textContent = `${p.dept}${p.position ? " " + p.position : ""} · ${p.gender} · ${getCurrentAge(p)}세${p.empNo ? " · 사번 " + p.empNo : ""}`;
+
+      const hrChips = [];
+      if (p.birthDate || p.estBirthYear) hrChips.push(`<span class="detail-hr-chip"><strong>생년월일</strong> ${escapeHtml(getBirthDisplay(p))}</span>`);
+      if (p.hireDate) hrChips.push(`<span class="detail-hr-chip"><strong>입사일</strong> ${escapeHtml(p.hireDate)}</span>`);
+      if (p.phone) hrChips.push(`<span class="detail-hr-chip"><strong>연락처</strong> <a href="tel:${escapeHtml(p.phone)}" style="color:inherit;text-decoration:none;">${escapeHtml(p.phone)}</a></span>`);
+      if (isResigned && p.resignDate) hrChips.push(`<span class="detail-hr-chip"><strong>퇴직일</strong> ${escapeHtml(p.resignDate)}</span>`);
+
+      const hrStripEl = document.getElementById("detailHrStrip");
+      hrStripEl.innerHTML = hrChips.join("");
+      hrStripEl.classList.toggle("hidden", hrChips.length === 0);
 
       renderItemTrends(p);
 
@@ -1401,22 +2043,22 @@
     function exportPatientCsv() {
       const p = appState.db.patients.find(x => x.id === appState.selectedPatientId);
       if (!p) return;
-      const rows = [["재직상태", "부서", "성명", "사번", "현재나이", "상담날짜", "상담자", "상담내용"].map(toCsvCell).join(",")];
+      const rows = [["재직상태", "부서", "성명", "생년월일", "사번", "입사일자", "전화번호", "현재나이", "상담날짜", "상담자", "상담내용"].map(toCsvCell).join(",")];
       const consults = (p.consults || []).slice().sort((a, b) => b.date.localeCompare(a.date));
-      if (consults.length === 0) rows.push([p.status, p.dept, p.name, p.empNo, getCurrentAge(p), "", "", "(상담 기록 없음)"].map(toCsvCell).join(","));
-      else consults.forEach(c => rows.push([p.status, p.dept, p.name, p.empNo, getCurrentAge(p), c.date, c.author, c.content].map(toCsvCell).join(",")));
+      if (consults.length === 0) rows.push([p.status, p.dept, p.name, getBirthDisplay(p), p.empNo, p.hireDate || "", p.phone || "", getCurrentAge(p), "", "", "(상담 기록 없음)"].map(toCsvCell).join(","));
+      else consults.forEach(c => rows.push([p.status, p.dept, p.name, getBirthDisplay(p), p.empNo, p.hireDate || "", p.phone || "", getCurrentAge(p), c.date, c.author, c.content].map(toCsvCell).join(",")));
       downloadFile(`개인상담_${p.name}_${formatDateYYYYMMDD(new Date()).replace(/-/g, "")}.csv`, "\uFEFF" + rows.join("\r\n"), "text/csv;charset=utf-8;");
       showToast("개인 상담 CSV 저장 완료");
     }
     function exportAllCsv() {
       const selYear = document.getElementById("statsYearSelect").value, selType = document.getElementById("statsTypeSelect").value;
-      const rows = [["검진연도", "수검일", "검진구분", "재직상태", "부서", "성명", "사번", "현재나이", "건강구분", "이상항목", "검진소견", "사후관리소견서", "상담건수", "최근상담"].map(toCsvCell).join(",")];
+      const rows = [["검진연도", "수검일", "검진구분", "재직상태", "부서", "성명", "생년월일", "사번", "입사일자", "전화번호", "현재나이", "건강구분", "이상항목", "검진소견", "사후관리소견서", "상담건수", "최근상담"].map(toCsvCell).join(",")];
       appState.db.patients.forEach(p => {
         const consults = (p.consults || []).slice().sort((a, b) => b.date.localeCompare(a.date));
         const lastC = consults[0] ? `[${consults[0].date} ${consults[0].author}] ${consults[0].content}` : "";
         (p.exams || []).filter(ex => (selYear === "ALL" || String(ex.year) === selYear) && (selType === "ALL" || ex.examType === selType)).forEach(ex => {
           (ex.findings || []).forEach(f => {
-            rows.push([ex.year, ex.examDate || "", ex.examType, p.status, p.dept, p.name, p.empNo, getCurrentAge(p), (f.codes || []).join("/"), (f.tests || []).join(" | "), f.finding, f.followup, consults.length, lastC].map(toCsvCell).join(","));
+            rows.push([ex.year, ex.examDate || "", ex.examType, p.status, p.dept, p.name, getBirthDisplay(p), p.empNo, p.hireDate || "", p.phone || "", getCurrentAge(p), (f.codes || []).join("/"), (f.tests || []).join(" | "), f.finding, f.followup, consults.length, lastC].map(toCsvCell).join(","));
           });
         });
       });
@@ -1430,18 +2072,25 @@
     }
 
     async function saveDbJson() {
+      const pwdInput = document.getElementById("dbPasswordInput");
+      const pwd = pwdInput.value.trim();
+      if (!pwd) {
+        showToast("보안을 위해 암호화 비밀번호를 반드시 입력해 주세요.");
+        pwdInput.focus();
+        return;
+      }
+
       if (appState.dirty) { appState.db.version = (appState.db.version || 1) + 1; appState.dirty = false; }
       appState.db.updatedAt = new Date().toISOString();
       saveToLocalStorage(); renderHeader(); renderDbTab();
-      const pwd = document.getElementById("dbPasswordInput").value;
-      let payloadToSave = appState.db;
-      if (pwd) {
-        try { payloadToSave = await encryptDbPayload(appState.db, pwd); }
-        catch (err) { showToast("암호화 중 오류가 발생했습니다."); return; }
-      }
+
+      let payloadToSave;
+      try { payloadToSave = await encryptDbPayload(appState.db, pwd); }
+      catch (err) { showToast("암호화 중 오류가 발생했습니다."); return; }
+
       const fname = `EMR_통합DB_${formatDateYYYYMMDD(new Date()).replace(/-/g, "")}_${formatVersion(appState.db.version)}.json`;
       downloadFile(fname, JSON.stringify(payloadToSave, null, 2), "application/json;charset=utf-8;");
-      showToast(pwd ? `${fname} (AES-256 암호화 저장)` : `${fname} 저장 완료`);
+      showToast(`${fname} (AES-256 암호화 저장 완료)`);
     }
 
     async function parseIncomingDbFile(file) {
@@ -1459,7 +2108,8 @@
         const dbObj = await parseIncomingDbFile(file);
         if (!dbObj || !Array.isArray(dbObj.patients)) { if (dbObj !== null) showToast("올바른 EMR DB 파일이 아닙니다."); return; }
         appState.db = dbObj; appState.dirty = false;
-        saveToLocalStorage(); renderHeader(); renderPatientList(); renderDbTab();
+        appState.rosterSelectedIds.clear();
+        saveToLocalStorage(); renderHeader(); renderPatientList(); renderRosterTab(); renderDbTab();
         showToast(`DB(${formatVersion(dbObj.version)}) 불러오기 완료`);
       } catch (err) { showToast("비밀번호가 틀렸거나 파일이 손상되었습니다."); }
     }
@@ -1472,6 +2122,8 @@
           const inc = await parseIncomingDbFile(file);
           if (!inc || !Array.isArray(inc.patients)) continue;
           if (inc.version > maxV) maxV = inc.version;
+          const incNewer = (inc.updatedAt || "") > (appState.db.updatedAt || "");
+
           inc.patients.forEach(incP => {
             if (!pMap.has(incP.id)) {
               pMap.set(incP.id, JSON.parse(JSON.stringify(incP)));
@@ -1479,8 +2131,24 @@
               return;
             }
             const baseP = pMap.get(incP.id);
-            if (incP.empNo && !baseP.empNo) baseP.empNo = incP.empNo;
+            const baseNameInfo = splitNameSuffix(baseP.name);
+            const incNameInfo = splitNameSuffix(incP.name);
+
+            // 동명이인 알파벳 기호가 붙은 최신 이름 및 인사 추가필드 병합
+            if (incNameInfo.suffix && !baseNameInfo.suffix && incNameInfo.base === baseNameInfo.base) {
+              baseP.name = incP.name;
+            } else if (incNewer && incP.name) {
+              baseP.name = incP.name;
+            }
+            if (incP.empNo && (!baseP.empNo || incNewer)) baseP.empNo = incP.empNo;
+            if (incP.dept && (!baseP.dept || incNewer)) baseP.dept = incP.dept;
+            if (incP.position && (!baseP.position || incNewer)) baseP.position = incP.position;
+            if (incP.birthDate && (!baseP.birthDate || incNewer)) baseP.birthDate = incP.birthDate;
+            if (incP.estBirthYear && (!baseP.estBirthYear || incNewer)) baseP.estBirthYear = incP.estBirthYear;
+            if (incP.hireDate && (!baseP.hireDate || incNewer)) baseP.hireDate = incP.hireDate;
+            if (incP.phone && (!baseP.phone || incNewer)) baseP.phone = incP.phone;
             if (incP.status === "퇴직") { baseP.status = "퇴직"; baseP.resignDate = incP.resignDate || baseP.resignDate; }
+
             const exMap = new Map((baseP.exams || []).map(x => [x.examId, x]));
             (incP.exams || []).forEach(incEx => { if (!exMap.has(incEx.examId)) { baseP.exams.push(JSON.parse(JSON.stringify(incEx))); addedEx++; } });
             const cMap = new Map((baseP.consults || []).map(x => [x.consultId, x]));
@@ -1495,7 +2163,7 @@
       appState.db.version = maxV + 1;
       appState.db.updatedAt = new Date().toISOString();
       appState.dirty = false;
-      saveToLocalStorage(); renderHeader(); renderPatientList(); renderDbTab();
+      saveToLocalStorage(); renderHeader(); renderPatientList(); renderRosterTab(); renderDbTab();
       const box = document.getElementById("mergeReportBox");
       box.innerHTML = `<strong>3인 다중 병합 완료 → ${formatVersion(appState.db.version)}</strong><br>• 신규 상담: <strong>${addedC}건</strong> / 수정 반영: <strong>${updatedC}건</strong><br>• 신규 수검자: <strong>${addedP}명</strong> / 신규 검진: <strong>${addedEx}건</strong>`;
       box.classList.remove("hidden");
@@ -1505,8 +2173,12 @@
     function switchTab(tab) {
       appState.activeTab = tab;
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === tab));
-      ["search", "sync", "stats", "db"].forEach(t => document.getElementById("view" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("hidden", tab !== t));
+      ["search", "roster", "sync", "stats", "db"].forEach(t => {
+        const el = document.getElementById("view" + t.charAt(0).toUpperCase() + t.slice(1));
+        if (el) el.classList.toggle("hidden", tab !== t);
+      });
       if (tab === "search") renderPatientList();
+      else if (tab === "roster") renderRosterTab();
       else if (tab === "stats") renderStatsTab();
       else if (tab === "db") renderDbTab();
       else if (tab === "sync") document.getElementById("sheetJsWarn").classList.toggle("hidden", typeof XLSX !== "undefined");
@@ -1514,7 +2186,7 @@
     }
 
     function initApp() {
-      loadFromLocalStorage(); renderHeader(); renderPatientList();
+      loadFromLocalStorage(); renderHeader(); renderPatientList(); renderRosterTab();
       document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab"))));
 
       const searchInput = document.getElementById("searchInput"), btnClear = document.getElementById("btnClearSearch");
@@ -1528,6 +2200,39 @@
           pill.classList.add("active"); renderPatientList();
         });
       });
+
+      // 명단추출 필터 및 다중 정렬 이벤트
+      ["rosterYearSelect", "rosterDeptSelect", "rosterConsultSelect", "rosterStatusSelect", "sortField1", "sortField2", "sortField3"].forEach(id => {
+        document.getElementById(id).addEventListener("change", renderRosterList);
+      });
+
+      [1, 2, 3].forEach(idx => {
+        const btn = document.getElementById(`sortDir${idx}`);
+        btn.addEventListener("click", () => {
+          const nextDir = btn.getAttribute("data-dir") === "asc" ? "desc" : "asc";
+          btn.setAttribute("data-dir", nextDir);
+          btn.textContent = nextDir === "asc" ? "▲ 오름차순" : "▼ 내림차순";
+          btn.classList.toggle("desc", nextDir === "desc");
+          renderRosterList();
+        });
+      });
+
+      document.getElementById("rosterSelectAll").addEventListener("change", (e) => {
+        const checked = e.target.checked;
+        appState.rosterCurrentRows.forEach(r => {
+          if (checked) appState.rosterSelectedIds.add(r.patient.id);
+          else appState.rosterSelectedIds.delete(r.patient.id);
+        });
+        renderRosterList();
+      });
+
+      document.getElementById("btnRosterClearSel").addEventListener("click", () => {
+        appState.rosterSelectedIds.clear();
+        renderRosterList();
+      });
+
+      document.getElementById("btnExportDeptCsv").addEventListener("click", exportRosterDeptCsv);
+      document.getElementById("btnExportConsultCsv").addEventListener("click", exportRosterConsultCsv);
 
       document.getElementById("btnDetailBack").addEventListener("click", closePatientDetail);
       document.getElementById("btnSaveConsult").addEventListener("click", saveConsult);
@@ -1548,9 +2253,11 @@
           appState.db = { version: 1, updatedAt: new Date().toISOString(), patients: [] };
           appState.dirty = false;
           appState.selectedPatientId = null;
+          appState.rosterSelectedIds.clear();
           saveToLocalStorage();
           renderHeader();
           renderPatientList();
+          renderRosterTab();
           renderStatsTab();
           renderDbTab();
           showToast("모든 데이터가 초기화되었습니다.");
